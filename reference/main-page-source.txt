@@ -1,0 +1,1198 @@
+              
+                <!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1"/><title>کدهای بانکی (BANKIN IRANIN) — رابط تعاملی</title><style>
+  
+  @font-face{
+  
+    font-family: Vazir;
+  
+    src: url("https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.0.0/dist/Vazir.woff2") format("woff2");
+  
+  }
+  
+  :root{
+  
+    --bank-blue: #004a99;
+  
+    --neon: #00d1ff;
+  
+    --bg-light: #eaf4ff;
+  
+  }
+  
+  *{box-sizing:border-box}
+  
+  body{
+  
+    margin:0;
+  
+    font-family: Vazir, Tahoma, sans-serif;
+  
+    background: linear-gradient(180deg,#e7f1ff 0%, #f7fbff 100%);
+  
+    padding-top:270px;
+  
+    direction: rtl;
+  
+    color:#06223a;
+  
+    position: relative;
+  
+  }
+  
+  .top-terminal-wrap{
+  
+    position: fixed;
+  
+    top: 0;
+  
+    left: 0;
+  
+    width:100%;
+  
+    height:260px;
+  
+    background: linear-gradient(90deg,#001b3a 0%, #003b78 100%);
+  
+    z-index:9999;
+  
+    display:flex;
+  
+    align-items:center;
+  
+    justify-content:center;
+  
+    padding:12px 20px;
+  
+    box-shadow: 0 6px 30px rgba(0,60,130,0.45);
+  
+    border-bottom: 3px solid rgba(255,255,255,0.04);
+  
+  }
+  
+  .top-terminal {
+  
+    width: calc(100% - 40px);
+  
+    max-width: 1400px;
+  
+    height:100%;
+  
+    min-height:230px;
+  
+    background: #001219;
+  
+    border-radius: 12px;
+  
+    padding: 12px 16px;
+  
+    color: var(--neon);
+  
+    font-family: "Consolas", "Courier New", monospace;
+  
+    box-shadow: inset 0 0 30px rgba(0,200,255,0.03);
+  
+    overflow: hidden;
+  
+    display:flex;
+  
+    align-items:flex-start;
+  
+  }
+  
+  .terminal-stream{
+  
+    width:100%;
+  
+    height:100%;
+  
+    overflow:auto;
+  
+    padding-right:8px;
+  
+  }
+  
+  .terminal-line{
+  
+    display:block;
+  
+    white-space:pre-wrap;
+  
+    font-size:16px;
+  
+    line-height:1.5;
+  
+    color: var(--neon);
+  
+    opacity:0;
+  
+    text-shadow: 0 0 8px rgba(0,209,255,0.25), 0 0 20px rgba(0,120,255,0.06);
+  
+  }
+  
+  .ok{ color:#7ef7b2; }
+  
+  .warn{ color:#ffd066; }
+  
+  .err{ color:#ff7b7b; }
+  
+  .info{ color:var(--neon); }
+  
+  .site { max-width:1100px; margin: 20px auto 120px; padding: 26px; }
+  
+  .card{ background: #ffffff; border-radius: 16px; padding: 24px; box-shadow: 0 12px 30px rgba(2,40,80,0.12); border: 2px solid rgba(0,74,153,0.06); position: relative;}
+  
+  .watermark{ position:absolute; left:50%; top:50%; transform: translate(-50%,-50%) rotate(-25deg); font-size: 64px; color: rgba(0,70,150,0.06); font-weight:700; pointer-events:none; }
+  
+  .header{ text-align:center; border-bottom:3px solid var(--bank-blue); padding-bottom:12px; margin-bottom:16px; }
+  
+  .logo { font-size:24px; color:var(--bank-blue); font-weight:700; }
+  
+  .uploads { display:flex; gap:12px; flex-wrap:wrap; }
+  
+  .upload-col { flex:1 1 48%; min-width: 260px; background: #f3faff; border: 2px dashed var(--bank-blue); border-radius:10px; padding:12px; text-align:center; position:relative; cursor:pointer;}
+  
+  .upload-col input[type=file]{ display:none; }
+  
+  .upload-btn { display:inline-block; padding:8px 14px; background: linear-gradient(90deg,var(--bank-blue),#005dbb); color:white; border-radius:8px; font-weight:600; margin-top:8px; box-shadow: 0 6px 18px rgba(0,95,170,0.18);}
+  
+  .upload-preview{
+  
+    margin-top:10px;
+  
+    max-width:100%;
+  
+    height:auto;
+  
+    max-height:300px;
+  
+    border-radius:8px;
+  
+    display:none;
+  
+    object-fit:contain;
+  
+    border:1px solid rgba(0,0,0,0.06);
+  
+    background:#e2f4ff;
+  
+    box-shadow: 0 4px 15px rgba(0,74,153,0.15);
+  
+  }
+  
+  .form-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; margin-top:16px;}
+  
+  .field{ display:flex; flex-direction:column; gap:6px; }
+  
+  .field label{ font-size:13px; color:#13406f; font-weight:600; }
+  
+  .field input[type="text"], .field input[type="number"], .field textarea{ padding:10px 12px; border-radius:8px; border:1px solid rgba(3,60,110,0.08); background:#fbfeff; font-size:15px; outline:none; color:#06223a; }
+  
+  .field input[readonly]{ background: linear-gradient(90deg,#f1f6fb,#f9fbff); color:#0a2e4a; font-weight:700; }
+  
+  .full-width{ grid-column: 1 / -1; }
+  
+  .status-box{ background:linear-gradient(90deg,#e6f7ff,#f7fbff); border-radius:8px; padding:10px; font-weight:700; color:#064b7a; border:1px solid rgba(0,74,153,0.06);}
+  
+  .amount-area{ margin-top:18px; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  
+  .amount-area .amount-input{ padding:12px; border-radius:10px; border:1px solid rgba(1,35,80,0.06); background:#fff; font-size:18px; width:320px;}
+  
+  .amount-label{ font-weight:700; color:#092b4c; }
+  
+  .small-note{ font-size:12px; color:#356; margin-top:10px; }
+  
+  .card-footer{ margin-top:18px; border-top:1px dashed rgba(0,74,153,0.08); padding-top:12px; text-align:center; color:#555; font-size:13px;}
+  
+
+  
+  /* دکمه اسکرول — کوچیک و فوق‌العاده آهسته */
+  
+  .scroll-btn {
+  
+    position: fixed;
+  
+    bottom: 18px;
+  
+    right: 18px;
+  
+    width: 42px;
+  
+    height: 42px;
+  
+    background: linear-gradient(135deg, var(--bank-blue), #005dbb);
+  
+    border: none;
+  
+    border-radius: 50%;
+  
+    color: white;
+  
+    font-weight: 700;
+  
+    font-size: 18px;
+  
+    cursor: pointer;
+  
+    z-index: 10000;
+  
+    box-shadow: 0 5px 18px rgba(0,74,153,0.6);
+  
+    display: flex;
+  
+    align-items: center;
+  
+    justify-content: center;
+  
+    transition: all 0.5s ease;
+  
+  }
+  
+  .scroll-btn:hover {
+  
+    transform: scale(1.3);
+  
+    background: linear-gradient(135deg, #005dbb, var(--neon));
+  
+  }
+  
+
+  
+  @media (max-width:800px){
+  
+    .top-terminal-wrap{ height: 320px; }
+  
+    body{ padding-top: 350px }
+  
+    .terminal-line{ font-size:14px; }
+  
+    .upload-preview{ max-height:250px; }
+  
+    .scroll-btn { 
+  
+      width: 40px; 
+  
+      height: 40px; 
+  
+      bottom: 12px; 
+  
+      right: 12px; 
+  
+      font-size: 16px;
+  
+    }
+  
+  }
+  
+</style></head><body><div class="top-terminal-wrap" aria-hidden="true">  <div class="top-terminal" role="log" aria-live="polite"><div id="terminalStream" class="terminal-stream"></div>
+
+  </div></div><div class="site">  <div class="card"><div class="watermark">اعمال کدزنی — سیستم بانکی</div>
+
+<div class="header">
+
+  <div class="logo">سیستم انتقال وجه ( Bank UI)</div>
+
+  <div style="font-size:13px; color:#13406f; margin-top:6px">تثبیت اعمال لاین — بانکی</div>
+
+</div>
+
+<div class="uploads">
+
+  <div class="upload-col" onclick="pickFile('fileA')">
+
+    <div style="font-weight:700; color:#023763"> — شعبه مرکزی</div>
+
+    <div style="font-size:12px; color:#0b3b5f; margin-top:6px">حداکثر 5MB | JPG, PNG</div>
+
+    <label class="upload-btn" for="fileA">بارکد الگوریتم (بالانس) کد (Central-Branch)</label>
+
+    <input id="fileA" type="file" accept="image/*" onchange="previewImg(event,'previewA')">
+
+    <img id="previewA" class="upload-preview" alt="پیش‌نمایش ثبت رسید">
+
+  </div>
+
+  <div class="upload-col" onclick="pickFile('fileB')">
+
+    <div style="font-weight:700; color:#023763"> AHکارت — واحد FHK;D</div>
+
+    <div style="font-size:12px; color:#0b3b5f; margin-top:6px">حداکثر 5MB | JPG, PNG</div>
+
+    <label class="upload-btn" for="fileB">بارکد PDF کارت (Card-Auth)</label>
+
+    <input id="fileB" type="file" accept="image/*" onchange="previewImg(event,'previewB')">
+
+    <img id="previewB" class="upload-preview" alt="پیش‌نمایش کارت">
+
+  </div>
+
+</div>
+
+<div class="form-grid">
+
+  <div class="field">
+
+    <label for="cardNumber">شماره کارت (قابل ویرایش)</label>
+
+    <input id="cardNumber" type="text" inputmode="numeric" placeholder="مثلاً: 5047 0627 7594 0798" value="">
+
+    <div class="small-note">برای حفظ نمونه، بخش میانی ستاره شده نیست — اگر خواستی خودت مخفی کن</div>
+
+  </div>
+
+  <div class="field">
+
+    <label for="shabaNumber">شماره شبا (قابل ثبت)</label>
+
+    <input id="shabaNumber" type="text" placeholder="مثلاً: IR200130100000000066589599" value="">
+
+  </div>
+
+  <div class="field">
+
+    <label for="accountNumber">شماره حساب (اجرا)</label>
+
+    <input id="accountNumber" type="text" placeholder="شماره حساب..." value="">
+
+  </div>
+
+  <div class="field">
+
+    <label for="branchCode">کد بانکی / شعبه (IRANIN)</label>
+
+    <input id="branchCode" type="text" placeholder="کد شعبه..." value="">
+
+  </div>
+
+  <div class="field full-width">
+
+    <label for="statusField">وضعیت تراکنش (قابل اجرا)</label>
+
+    <input id="statusField" type="text" value="موفق اعمال شاپرک کد 137">
+
+  </div>
+
+  <div class="field">
+
+    <label for="bankCode">کد (کد بانکی شعبه)</label>
+
+    <input id="bankCode" type="text" placeholder="کد بانکی شعبه..." value="">
+
+  </div>
+
+  <div class="field">
+
+    <label>لاگین (سرور)</label>
+
+    <input type="text" readonly value="لاگین حجم ابری فضای sarver VPS">
+
+  </div>
+
+</div>
+
+<div class="amount-area">
+
+  <div>
+
+    <div class="amount-label">مبلغ قابل واریزی (تومان)</div>
+
+    <input id="amountInput" class="amount-input" type="text" inputmode="numeric" placeholder="مثلاً: 1,000,000" value="1,000,000,000">
+
+    <div class="small-note">هر مقداری وارد کنید، متن نمایشگر و خروجی با آن به‌روز می‌شود.</div>
+
+  </div>
+
+  <div style="text-align:left">
+
+    <div style="font-weight:800; color:var(--bank-blue); font-size:16px">خلاصهٔ تراکنش</div>
+
+    <div style="margin-top:8px; min-width:240px;">
+
+      <div class="status-box" id="summaryStatus">وضعیت: موفق اعمال شاپرک کد 137</div>
+
+      <div style="margin-top:8px; color:#09314b">کارت مقصد: **** **** **** ****</div>
+
+      <div style="margin-top:6px; color:#09314b">شبا: IR** **** **** **** **** ****</div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="card-footer"></div>
+
+  </div></div><button id="scrollBtn" class="scroll-btn">Down Arrow</button>
+
+<script>
+  
+// تمام کدهای قبلی (ترمینال، آپلود، فرم) بدون تغییر...
+  
+const firstPhrases = ["اعمال_ شد","تثبیت +شاپرک","کد لاین+ ریسک پذیر ****¼√√√","لاین بانکیcod 137","تکمیل سازی شبکه vps","لاگین سرور در انتظار_ لاگین"];
+  
+const phrases = ["ثبت شد | Submitted Success","اعمال شد | Apply completed","لاین اعمال | Line active","ریسک بالا | Risk: HIGH","موفق شاپرک | SHAParak: SUCCESS","Auth Token verified","IP: 95.102.12.45 — geo: ir","Bank API: /v1/transactions/deposit","Validation: CVV OK","Card BIN check: 504706 (Shahr Bank)","Amount verified: 1,000,000,000 Rial","Logging to Central Ledger...","Notify: SMS & Email queued","DB: transaction.insert -> OK","Checksum OK — CRC32","Session renewed","Sanity check passed","پردازش پایا — انتقال بین بانکی","Response: 200 OK","Signature verified Success","Risk score: 3 / 100","تطبیق پذیری تصویر کارت — انجام شد","Channel: InternetBanking","تراکنش به صف تسویه اضافه شد","بانک مقصد:  (061)","Operation: TRANSFER_FUNDS","Reference: 1234567890ABCDEF","TraceID: trx-2025-11-22-137","مرجع پرداخت: SHA-137-0001","پارامترها اعتبارسنجی شدند","Backup saved to cloud: /backups/2025/11/22","Alert: suspicious pattern? no","Process complete — OK","RetryQueue: 0 items","Monitor: latency 120ms","Cache: hit","Queue depth: normal","Listener: socket/443 active","شبکه: وضعیت اتصال پایدار","شعبه: 137 —۶۵۴ \\ق","Audit: user=demo|role=ops","Encrypting payload...","Decrypt: OK","Token expires in 3599s","Notify: push sent","Archive: archived/137/trx.log","Processor: worker-12","TLS: handshake complete","SSL Cert: valid","تأیید کاربر: OTP OK","Signature: bank-sign-v2","Validator: rule-17 passed","شماره مرجع: 9876543210","کد پذیرنده: MERCHANT-5047","System: Healthy"];
+  
+const terminalStream = document.getElementById('terminalStream');
+  
+const maxLines = 60;
+  
+let firstIndex = 0;
+  
+function pushLine(text, cssClass = 'info') {
+  
+  const line = document.createElement('div');
+  
+  line.className = 'terminal-line ' + cssClass;
+  
+  terminalStream.appendChild(line);
+  
+  let i = 0;
+  
+  const speed = 14 + Math.random()*35;
+  
+  const typer = setInterval(() => {
+  
+    line.style.opacity = 1;
+  
+    line.textContent += text.charAt(i);
+  
+    terminalStream.scrollTop = terminalStream.scrollHeight;
+  
+    i++;
+  
+    if (i >= text.length) clearInterval(typer);
+  
+  }, speed);
+  
+  while (terminalStream.children.length > maxLines) {
+  
+    terminalStream.removeChild(terminalStream.firstChild);
+  
+  }
+  
+}
+  
+function startStream() {
+  
+  function typeFirstLines(cb) {
+  
+    if (firstIndex >= firstPhrases.length) { cb(); return; }
+  
+    pushLine(firstPhrases[firstIndex], 'ok');
+  
+    firstIndex++;
+  
+    setTimeout(() => typeFirstLines(cb), 1200);
+  
+  }
+  
+  typeFirstLines(() => {
+  
+    setInterval(()=> {
+  
+      const p = phrases[Math.floor(Math.random()*phrases.length)];
+  
+      let cls = 'info';
+  
+      if (/ریسک|Risk|suspicious|ERROR|err/i.test(p)) cls='err';
+  
+      else if (/موفق|SUCCESS|OK|verified|passed/i.test(p)) cls='ok';
+  
+      else if (/Warn|Alert|ریسک|Risk/i.test(p)) cls='warn';
+  
+      pushLine(p, cls);
+  
+    }, 500);
+  
+  });
+  
+}
+  
+startStream();
+  
+
+  
+function pickFile(id){ document.getElementById(id).click(); }
+  
+function previewImg(e, previewId){
+  
+  const input = e.target;
+  
+  const file = input.files && input.files[0];
+  
+  if(!file) return;
+  
+  if(file.size > 5*1024*1024){ alert('حجم عکس بیش از 5 مگابایت است!'); input.value = ''; return; }
+  
+  if(!file.type.startsWith('image/')){ alert('فقط تصاویر مجاز هستند'); input.value=''; return; }
+  
+  const reader = new FileReader();
+  
+  reader.onload = function(ev){
+  
+    const img = document.getElementById(previewId);
+  
+    img.src = ev.target.result;
+  
+    img.style.display = 'block';
+  
+    img.style.maxHeight = '300px';
+  
+    img.style.width = '100%';
+  
+    img.style.height = 'auto';
+  
+  };
+  
+  reader.readAsDataURL(file);
+  
+}
+  
+
+  
+const cardInput = document.getElementById('cardNumber');
+  
+const shabaInput = document.getElementById('shabaNumber');
+  
+const amountInput = document.getElementById('amountInput');
+  
+const statusInput = document.getElementById('statusField');
+  
+function shortShaba(s){ if(!s) return 'IR** **** **** **** **** ****'; if(s.length>12) return s.slice(0,6) + '...' + s.slice(-4); return s; }
+  
+function shortCard(s){ if(!s) return '**** **** **** ****'; let clean = s.replace(/\s+/g,''); if(clean.length >= 16){ return clean.slice(0,4) + ' **** **** ' + clean.slice(-4); } return s; }
+  
+function updateSummary(){
+  
+  document.getElementById('summaryCard').textContent = shortCard(cardInput.value);
+  
+  document.getElementById('summaryShaba').textContent = shortShaba(shabaInput.value);
+  
+  document.getElementById('summaryStatus').textContent = 'وضعیت: ' + (statusInput.value || '—');
+  
+}
+  
+cardInput.addEventListener('input', updateSummary);
+  
+shabaInput.addEventListener('input', updateSummary);
+  
+statusInput.addEventListener('input', updateSummary);
+  
+amountInput.addEventListener('input', function(){
+  
+  const v = amountInput.value.replace(/[^\d]/g,'');
+  
+  if(v){ const formatted = v.replace(/\B(?=(\d{3})+(?!\d))/g, ","); amountInput.value = formatted; }
+  
+});
+  
+updateSummary();
+  
+
+  
+// دکمه اسکرول — فوق‌العاده آهسته (۲۰ ثانیه!)
+  
+const scrollBtn = document.getElementById('scrollBtn');
+  
+let isScrolling = false;
+  
+
+  
+scrollBtn.addEventListener('click', () => {
+  
+  if (isScrolling) return;
+  
+  isScrolling = true;
+  
+
+  
+  const goingDown = (window.pageYOffset < 100);
+  
+  const target = goingDown ? document.body.scrollHeight : 0;
+  
+  const duration = 20000; // ۲۰ ثانیه — خیلی آرام و حرفه‌ای
+  
+  const start = window.pageYOffset;
+  
+  const distance = target - start;
+  
+  let startTime = null;
+  
+
+  
+  function animation(currentTime) {
+  
+    if (startTime === null) startTime = currentTime;
+  
+    const timeElapsed = currentTime - startTime;
+  
+    const run = ease(timeElapsed, start, distance, duration);
+  
+    window.scrollTo(0, run);
+  
+    if (timeElapsed < duration) {
+  
+      requestAnimationFrame(animation);
+  
+    } else {
+  
+      isScrolling = false;
+  
+      scrollBtn.textContent = goingDown ? 'Up Arrow' : 'Down Arrow';
+  
+    }
+  
+  }
+  
+
+  
+  // تابع ease خیلی نرم (cubic easeInOut)
+  
+  function ease(t, b, c, d) {
+  
+    t /= d / 2;
+  
+    if (t < 1) return c / 2 * t * t * t + b;
+  
+    t -= 2;
+  
+    return c / 2 * (t * t * t + 2) + b;
+  
+  }
+  
+
+  
+  requestAnimationFrame(animation);
+  
+  scrollBtn.textContent = goingDown ? 'Down Arrow' : 'Up Arrow';
+  
+});
+  
+</script></body></html></div><div class="info"><p>You've accessed the mainframe using a double-handshake attack on the firew<!DOCTYPE html>
+
+<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>hacker-simulator.com</title><style>
+  
+  body{
+  
+    margin:0;
+  
+    background:#000;
+  
+    overflow:hidden;
+  
+    height:100vh;
+  
+    font-family:'Courier New',monospace;
+  
+    color:#00ff41;
+  
+  }
+  
+  
+  
+  /* اسکن بک‌گراند از کد جدید */
+  
+  .scan {
+  
+    width:100%;
+  
+    height:100vh;
+  
+    background:linear-gradient(180deg, #001f12 0%, #000 100%);
+  
+    padding:20px;
+  
+    box-sizing:border-box;
+  
+    position:relative;
+  
+    overflow:hidden;
+  
+    display:flex;
+  
+    flex-direction:column;
+  
+  }
+  
+  .glow {
+  
+    text-shadow:0 0 10px #00ff9d,0 0 20px #00ff9d,0 0 40px #00ff9d;
+  
+  }
+  
+  .scanline {
+  
+    position:absolute;
+  
+    top:0;
+  
+    left:0;
+  
+    width:100%;
+  
+    height:4px;
+  
+    background:rgba(0,255,90,0.4);
+  
+    animation:scan 4s infinite linear;
+  
+    z-index:10;
+  
+  }
+  
+  @keyframes scan{
+  
+    0%{top:0;}
+  
+    100%{top:100%;}
+  
+  }
+  
+  .noise {
+  
+    position:absolute;
+  
+    inset:0;
+  
+    background:url("https://i.imgur.com/8IuMDZp.gif");
+  
+    mix-blend-mode:screen;
+  
+    opacity:0.15;
+  
+    pointer-events:none;
+  
+    z-index:5;
+  
+  }
+  
+
+  
+  /* کادر اطلاعات بانکی بالا */
+  
+  .info-box {
+  
+    border:2px solid #00ffa6;
+  
+    padding:15px;
+  
+    margin-bottom:25px;
+  
+    box-shadow:0 0 15px #00ffbf;
+  
+    max-width:800px;
+  
+    direction:ltr;
+  
+  }
+  
+  .info-row {
+  
+    margin:8px 0;
+  
+    font-size:16px;
+  
+  }
+  
+
+  
+  /* ترمینال تایپ پایین */
+  
+  .terminal{
+  
+    background:transparent;
+  
+    padding:0;
+  
+    height:calc(100% - 200px);
+  
+    overflow-y:auto;
+  
+    box-sizing:border-box;
+  
+    flex:1;
+  
+    margin-top:20px;
+  
+  }
+  
+  .line{
+  
+    margin:6px 0;
+  
+    font-size:22px !important;
+  
+    font-weight:bold;
+  
+    opacity:1;
+  
+  }
+  
+  .persian{
+  
+    color:#00ddff !important;
+  
+    font-size:30px !important;
+  
+    font-weight:bold;
+  
+    text-shadow:0 0 20px #00ddff;
+  
+  }
+  
+  .big{
+  
+    font-size:160px;
+  
+    color:#00ff41;
+  
+    text-align:center;
+  
+    margin:80px 0;
+  
+    letter-spacing:20px;
+  
+    text-shadow:0 0 40px #0f0;
+  
+  }
+  
+  .cursor{
+  
+    display:inline-block;
+  
+    width:14px;
+  
+    color:#00ff41;
+  
+    animation:blink 0.8s infinite;
+  
+  }
+  
+  @keyframes blink {
+  
+    0%{opacity:1}
+  
+    50%{opacity:0}
+  
+    100%{opacity:1}
+  
+  }
+  
+  .amount{
+  
+    color:#ff0033;
+  
+    font-weight:900;
+  
+    font-size:26px;
+  
+    font-variant-numeric: lining-nums tabular-nums;
+  
+  }
+  
+  .name{
+  
+    color:#ff0033;
+  
+    font-weight:900;
+  
+  }
+  
+</style></head><body><div class="scan">  <div class="scanline"></div>  <div class="noise"></div>    <div class="info-box glow"><div class="info-row">🔐 <b>ACCOUNT HOLDER:</b>بانکی</div>
+
+<div class="info-row">💳 <b>CARD:</b>  6037 •••• •••• 9921</div>
+
+<div class="info-row">💰 <b>STATUS:</b> در حال اعمال تثبیت → ۱۰۰۰/۰۰۰/۰۰۰ تومان</div>
+
+<div class="info-row">⚡ <b>MODE:</b> SHΛDOW_QNTM_ENGINE</div>
+
+  </div>    <div class="terminal" id="term"></div></div><script>
+  
+const term = document.getElementById('term');
+  
+
+  
+const scriptLines = [
+  
+  { text:"You've accessed the mainframe using a double-handshake attack on the firewall" },
+  
+  { text:"Bruteforcing password 192.16..." },
+  
+  { text:"Press any button to hack_" },
+  
+  { text:"root@hacker-simulator:~# ls -la" },
+  
+  { text:"Executing ls -la..." },
+  
+  { text:"[+] Connection established" },
+  
+  { text:"[+] Bypassing firewall" },
+  
+  { text:"[+] Root access granted" },
+  
+  { text:"[+] Transferring ", isAmount:true, amount:"تومان" },
+  
+  { text:"[+] Transfer complete successfully" },
+  
+  { text:"[+] System breached successfully" },
+  
+
+  
+  { text:"در حال اعمال...", persian:true },
+  
+  { text:"اعمال شد", persian:true },
+  
+
+  
+  { text:"بالا ریسکی", persian:true, isName:true },
+  
+  { text:"ثبت شد", persian:true },
+  
+
+  
+  { text:"ریسک منابع ثبت", persian:true },
+  
+
+  
+  { text:"" },
+  
+
+  
+  { text:"root@hacker-simulator:~# cat /etc/passwd" },
+  
+  { text:"Executing cat /etc/passwd..." },
+  
+  { text:"[+] Connection established" },
+  
+  { text:"[+] Bypassing firewall" },
+  
+  { text:"[+] Root access granted" },
+  
+  { text:"[+] Transferring ", isAmount:true, amount:"۱۰۰۰/۰۰۰/۰۰۰ تومان" },
+  
+  { text:"[+] Transfer complete successfully" },
+  
+  { text:"[+] System breached successfully" },
+  
+
+  
+  { text:"در حال اعمال...", persian:true },
+  
+  { text:"اعمال شد", persian:true },
+  
+
+  
+  { text:"انی", persian:true, isName:true },
+  
+  { text:"ثبت شد", persian:true },
+  
+
+  
+  { text:"ریسک منابع ثبت", persian:true },
+  
+
+  
+  { text:"" },
+  
+
+  
+  { text:"AZRYR8GMVN5", isBig:true }
+  
+];
+  
+
+  
+function createLineElement(isPersian, isBig) {
+  
+  const line = document.createElement('div');
+  
+  line.className = 'line';
+  
+  if (isPersian) line.classList.add('persian');
+  
+  if (isBig) line.classList.add('big');
+  
+
+  
+  const spanText = document.createElement('span');
+  
+  const cursor = document.createElement('span');
+  
+  cursor.className = 'cursor';
+  
+  cursor.textContent = "_";
+  
+
+  
+  line.appendChild(spanText);
+  
+  line.appendChild(cursor);
+  
+  term.appendChild(line);
+  
+  term.scrollTop = term.scrollHeight;
+  
+  return { line, spanText, cursor };
+  
+}
+  
+
+  
+function typeText(span, text, speed = 40, colorClass = null) {
+  
+  return new Promise(resolve => {
+  
+    let i = 0;
+  
+    if (colorClass) {
+  
+      span.classList.add(colorClass);
+  
+    }
+  
+    const interval = setInterval(() => {
+  
+      if (i < text.length) {
+  
+        span.textContent += text[i++];
+  
+        term.scrollTop = term.scrollHeight;
+  
+      } else {
+  
+        clearInterval(interval);
+  
+        resolve();
+  
+      }
+  
+    }, speed);
+  
+  });
+  
+}
+  
+
+  
+async function runScenario() {
+  
+  term.innerHTML = "";
+  
+
+  
+  for (const item of scriptLines) {
+  
+    if (item.isBig) {
+  
+      const { spanText, cursor } = createLineElement(false, true);
+  
+      cursor.style.fontSize = "80px";
+  
+      await typeText(spanText, item.text, 120);
+  
+      cursor.remove();
+  
+      continue;
+  
+    }
+  
+
+  
+    if (item.text === "" && !item.isAmount && !item.isName) {
+  
+      const emptyLine = document.createElement('div');
+  
+      emptyLine.className = 'line';
+  
+      emptyLine.innerHTML = "&nbsp;";
+  
+      term.appendChild(emptyLine);
+  
+      continue;
+  
+    }
+  
+
+  
+    const { spanText, cursor } = createLineElement(item.persian, false);
+  
+
+  
+    if (item.isAmount) {
+  
+      await typeText(spanText, item.text, 40);
+  
+      const amountSpan = document.createElement('span');
+  
+      amountSpan.className = 'amount';
+  
+      spanText.appendChild(amountSpan);
+  
+      await typeText(amountSpan, item.amount, 60);
+  
+      cursor.remove();
+  
+      continue;
+  
+    }
+  
+
+  
+    if (item.isName) {
+  
+      const nameSpan = document.createElement('span');
+  
+      nameSpan.className = 'name';
+  
+      spanText.appendChild(nameSpan);
+  
+      await typeText(nameSpan, item.text, 70);
+  
+      cursor.remove();
+  
+      continue;
+  
+    }
+  
+
+  
+    await typeText(spanText, item.text, item.persian ? 70 : 40);
+  
+    cursor.remove();
+  
+  }
+  
+}
+  
+
+  
+(async () => {
+  
+  while (true) {
+  
+    await runScenario();
+  
+    await new Promise(r => setTimeout(r, 2000));
+  
+  }
+  
+})>
+  
+</body>
+  
+</html>
+  
+all,<br>you need to brute-force the password...</p>
+  
+	<p class="hidden">Press any button to hack_</p>
+  
+</div>
+  
+<div class="password hidden"></div>
+  
+<div class="button start">START HACKING!</div>
+  
+<div class="blink granted hidden">ACCESS GRANTED!</div>
+  
+<div class=" button rerun hidden">RERUN</div>();
+  
+</script

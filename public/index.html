@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062344">
+  <meta name="description" content="نمایشگر آموزشی و فقط‌خواندنی؛ این صفحه تراکنش واقعی انجام نمی‌دهد.">
+  <title>نمایشگر دمو</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/viewer.js" defer></script>
+</head>
+<body>
+  <div class="demo-ribbon" role="note" aria-label="هشدار ثابت دمو">دمو — تراکنش واقعی نیست</div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="نمایشگر دمو">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span><strong>نمایشگر دمو</strong><small>کنسول محتوای نمایشی</small></span>
+    </a>
+    <a class="admin-link" href="/panel">ورود به پنل کنترل</a>
+  </header>
+
+  <main class="page-shell">
+    <section class="signal-panel" aria-label="وضعیت همگام‌سازی">
+      <div class="signal-heading"><span class="signal-dot" id="syncDot"></span><span>کانال نمایش</span></div>
+      <div class="signal-lines" aria-live="polite">
+        <p><span class="signal-prefix">›</span> این صفحه فقط دادهٔ نمونه را از سرور می‌خواند.</p>
+        <p><span class="signal-prefix">›</span> <span id="syncStatus">در حال اتصال به سرور…</span></p>
+        <p><span class="signal-prefix">›</span> هیچ داده‌ای از این صفحه قابل ویرایش نیست.</p>
+      </div>
+    </section>
+
+    <section class="content-card" aria-labelledby="pageTitle">
+      <div class="watermark" aria-hidden="true">نمایش آموزشی</div>
+      <header class="content-heading">
+        <div class="eyebrow"><span class="eyebrow-line"></span> محتوای نمونه</div>
+        <h1 id="pageTitle">نمایش آموزشی</h1>
+        <p id="pageSubtitle" class="subtitle">پیش‌نمایش محتوای نمونه</p>
+      </header>
+
+      <p id="pageDescription" class="description">این صفحه فقط برای نمایش آزمایشی ساخته شده است.</p>
+
+      <div class="image-grid" aria-label="تصاویر نمایشی">
+        <figure class="image-card">
+          <div class="image-frame">
+            <img id="imageA" alt="تصویر نمایشی اول" hidden>
+            <div id="imageAPlaceholder" class="image-placeholder"><span class="placeholder-symbol" aria-hidden="true">▧</span><span>تصویری ثبت نشده</span></div>
+            <span class="image-stamp" aria-hidden="true">نمونه</span>
+          </div>
+          <figcaption>تصویر نمونهٔ اول</figcaption>
+        </figure>
+        <figure class="image-card">
+          <div class="image-frame">
+            <img id="imageB" alt="تصویر نمایشی دوم" hidden>
+            <div id="imageBPlaceholder" class="image-placeholder"><span class="placeholder-symbol" aria-hidden="true">▧</span><span>تصویری ثبت نشده</span></div>
+            <span class="image-stamp" aria-hidden="true">نمونه</span>
+          </div>
+          <figcaption>تصویر نمونهٔ دوم</figcaption>
+        </figure>
+      </div>
+
+      <dl class="display-grid">
+        <div class="display-field">
+          <dt id="labelA">عنوان نمونه</dt>
+          <dd id="valueA">مورد نمایشی A</dd>
+        </div>
+        <div class="display-field">
+          <dt id="labelB">شناسهٔ آزمایشی</dt>
+          <dd id="valueB" class="ltr-value">DEMO-0001</dd>
+        </div>
+        <div class="display-field amount-field">
+          <dt>مقدار نمونه — صرفاً نمایشی</dt>
+          <dd id="demoAmount">۱٬۰۰۰٬۰۰۰</dd>
+        </div>
+      </dl>
+
+      <footer class="card-footer">
+        <span class="footer-badge">فقط نمایش</span>
+        <span>این محتوا هیچ اقدام مالی یا بانکی انجام نمی‌دهد.</span>
+        <span id="updatedAt" class="updated-at">هنوز به‌روزرسانی ثبت نشده</span>
+      </footer>
+    </section>
+
+    <p class="page-note">تغییرات ذخیره‌شده در پنل به‌صورت خودکار روی این صفحه و دستگاه‌های دیگر نمایش داده می‌شود.</p>
+  </main>
+</body>
+</html>

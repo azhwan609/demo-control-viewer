@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062344">
+  <meta name="description" content="پنل کنترل محتوای یک نمایشگر دمو.">
+  <title>پنل کنترل دمو</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/panel.js" defer></script>
+</head>
+<body>
+  <div class="demo-ribbon" role="note" aria-label="هشدار ثابت دمو">دمو — تراکنش واقعی نیست</div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="رفتن به نمایشگر دمو">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span><strong>پنل کنترل دمو</strong><small>مدیریت محتوای نمایشی</small></span>
+    </a>
+    <a class="admin-link" href="/">رفتن به صفحهٔ نمایش</a>
+  </header>
+
+  <main class="page-shell panel-shell">
+    <section id="loginCard" class="content-card auth-card" aria-labelledby="loginTitle" hidden>
+      <div class="eyebrow"><span class="eyebrow-line"></span> دسترسی مدیر</div>
+      <h1 id="loginTitle">ورود به پنل کنترل</h1>
+      <p class="description">برای ویرایش محتوای نمایشی، گذرواژهٔ مدیر را وارد کنید.</p>
+      <form id="loginForm" class="stack-form" autocomplete="on">
+        <label class="form-field" for="passwordInput">گذرواژهٔ مدیر
+          <input id="passwordInput" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+        </label>
+        <button class="primary-button" type="submit">ورود امن</button>
+        <p id="loginMessage" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="adminApp" class="content-card admin-card" aria-labelledby="adminTitle" hidden>
+      <div class="watermark" aria-hidden="true">پنل دمو</div>
+      <header class="content-heading admin-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> پنل مدیر</div>
+          <h1 id="adminTitle">ویرایش محتوای نمایشی</h1>
+          <p class="subtitle">با ذخیره، نمایشگرهای باز روی دستگاه‌های دیگر هم به‌روز می‌شوند.</p>
+        </div>
+        <button id="logoutButton" class="secondary-button" type="button">خروج</button>
+      </header>
+
+      <aside class="privacy-warning" role="note">
+        <strong>مهم: این صفحه عمومی و نمایشی است.</strong>
+        متن‌ها و تصویرهای ذخیره‌شده برای بازدیدکنندگان نمایشگر قابل مشاهده‌اند. فقط محتوای غیرحساس و تصویریِ غیرواقعی بارگذاری کنید؛ از شماره کارت/حساب، CVV، رمز، OTP، رسید یا مدرک واقعی استفاده نکنید.
+      </aside>
+
+      <form id="contentForm" class="editor-form">
+        <fieldset class="editor-section">
+          <legend>متن‌های نمایشی</legend>
+          <div class="editor-grid">
+            <label class="form-field" for="titleInput">عنوان
+              <input id="titleInput" name="title" type="text" maxlength="80" required>
+            </label>
+            <label class="form-field" for="subtitleInput">زیرعنوان
+              <input id="subtitleInput" name="subtitle" type="text" maxlength="120">
+            </label>
+            <label class="form-field full-span" for="descriptionInput">توضیح کوتاه
+              <textarea id="descriptionInput" name="description" rows="3" maxlength="280"></textarea>
+            </label>
+            <label class="form-field" for="labelAInput">برچسب نمونهٔ اول
+              <input id="labelAInput" name="labelA" type="text" maxlength="48">
+            </label>
+            <label class="form-field" for="valueAInput">مقدار نمونهٔ اول
+              <input id="valueAInput" name="valueA" type="text" maxlength="120">
+            </label>
+            <label class="form-field" for="labelBInput">برچسب نمونهٔ دوم
+              <input id="labelBInput" name="labelB" type="text" maxlength="48">
+            </label>
+            <label class="form-field" for="valueBInput">مقدار نمونهٔ دوم
+              <input id="valueBInput" name="valueB" type="text" maxlength="120">
+            </label>
+            <label class="form-field" for="demoAmountInput">مقدار فرضی (فقط نمونه)
+              <input id="demoAmountInput" name="demoAmount" type="text" maxlength="40" inputmode="text">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="editor-section">
+          <legend>تصاویر نمایشی</legend>
+          <div class="upload-grid">
+            <div class="upload-editor">
+              <label class="form-field" for="imageAInput">تصویر نمونهٔ اول
+                <input id="imageAInput" type="file" accept="image/jpeg,image/png,image/webp">
+              </label>
+              <div class="upload-preview-wrap"><img id="imageAPreview" alt="پیش‌نمایش تصویر نمونهٔ اول" hidden><span id="imageAEmpty">هنوز تصویری انتخاب نشده</span></div>
+              <button id="removeImageA" class="text-button" type="button">حذف تصویر اول</button>
+            </div>
+            <div class="upload-editor">
+              <label class="form-field" for="imageBInput">تصویر نمونهٔ دوم
+                <input id="imageBInput" type="file" accept="image/jpeg,image/png,image/webp">
+              </label>
+              <div class="upload-preview-wrap"><img id="imageBPreview" alt="پیش‌نمایش تصویر نمونهٔ دوم" hidden><span id="imageBEmpty">هنوز تصویری انتخاب نشده</span></div>
+              <button id="removeImageB" class="text-button" type="button">حذف تصویر دوم</button>
+            </div>
+          </div>
+          <p class="field-help">JPEG، PNG یا WebP؛ حداکثر ۱٫۲۵ مگابایت برای هر تصویر. تصویر بهینه و با حذف فرادادهٔ معمول دوربین ذخیره می‌شود.</p>
+        </fieldset>
+
+        <div class="form-actions">
+          <button id="saveButton" class="primary-button" type="submit">ذخیره و همگام‌سازی</button>
+          <p id="saveMessage" class="form-message" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <p class="page-note">پنل به سرور متصل است؛ هر تغییری پس از ذخیره در صفحهٔ نمایش فقط‌خواندنی منتشر می‌شود.</p>
+  </main>
+</body>
+</html>
