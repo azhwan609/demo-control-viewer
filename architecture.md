@@ -38,3 +38,6 @@
 
 ## عملیاتی
 Render Web Service از مخزن تازهٔ GitHub و Render PostgreSQL استفاده می‌کند؛ هیچ پلن پولی یا فایل‌سیستم موقتی برای دادهٔ اصلی مجاز نیست. پیش‌نمایش محلی/Manus از `DATABASE_URL` موجود استفاده می‌کند. `PORT` و `DATABASE_URL` در زمان اجرا خوانده می‌شوند. فایل آرشیوی سورس اصلی بیرون از `public/` است.
+
+## کانتینر استقرار
+فایل `Dockerfile` در ریشه، `node:22.23.4-slim` و pnpm `11.25.0` ثبت‌شده در manifest را استفاده می‌کند؛ فقط dependencyهای production را نصب می‌کند، ورودی‌های Docker و سورس برنامه را کپی می‌کند، با کاربر `node` اجرا می‌شود، پورت `3000` را expose می‌کند و `PORT` محیط را می‌پذیرد. `DATABASE_URL`، `ADMIN_PASSWORD_HASH`، `ADMIN_PASSWORD_SALT` و `SESSION_SECRET` فقط هنگام اجرا از محیط خوانده می‌شوند؛ هیچ‌کدام در لایهٔ build یا فایل‌های image قرار نمی‌گیرند.
